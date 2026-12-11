@@ -1,0 +1,6 @@
+{
+  "name": "ajip.ai - AI Job Matcher",
+  "description": "A modern job board landing page with advanced AI job matching and light/dark mode.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

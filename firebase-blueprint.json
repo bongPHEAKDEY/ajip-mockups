@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Job": {
+      "title": "Job",
+      "description": "A job listing scraped from a career site.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string" },
+        "salary": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "logo": { "type": "string" },
+        "postedAt": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "source": { "type": "string" },
+        "url": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "company", "location", "type", "salary", "source", "url", "createdAt"]
+    },
+    "TalentProfile": {
+      "title": "TalentProfile",
+      "description": "A user's professional profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "summary": { "type": "string" },
+        "education": { "type": "array", "items": { "type": "object" } },
+        "experiences": { "type": "array", "items": { "type": "object" } },
+        "projects": { "type": "array", "items": { "type": "object" } },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "certifications": { "type": "array", "items": { "type": "object" } },
+        "courses": { "type": "array", "items": { "type": "object" } },
+        "languages": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "Job" },
+      "description": "Scraped job listings."
+    },
+    "/talentProfiles/{userId}": {
+      "schema": { "$ref": "TalentProfile" },
+      "description": "User talent profiles."
+    }
+  }
+}
